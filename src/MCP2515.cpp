@@ -4025,11 +4025,12 @@ bool MCP2515::init(const uint32_t BaudRate, const bool reCheckEnabled)
   }
 
   // Change the Bit-Timing
-  if (!changeBaudRate(BaudRate)) {
+  if (!changeBitTiming(BaudRate, m_clockFrequency)) {
     this->m_isInitialized = false;
     this->m_lastMcpError = m_lastMcpError | static_cast<uint16_t>(MCP2515Error::SECONDARY_INIT_CHANGE_BITTIMING);
     return false;
   }
+  m_baudRate = BaudRate;
 
   // Set TXnRTS-Pin to Digital Input
   if (!modifyTXnRTSPinControl(TXRTSCTRL_BIT_BnRTSM(0) | TXRTSCTRL_BIT_BnRTSM(1) | TXRTSCTRL_BIT_BnRTSM(2), 0x00))
