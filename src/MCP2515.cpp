@@ -5014,6 +5014,11 @@ bool MCP2515::getAllFromReceiveBuffer(const uint8_t BufferNumber, uint32_t (&ID)
     }
   } else {
     DLC = Data_DLC & RXBnDLC_BIT_DLC;
+    if (DLC > 8)
+    {
+      this->m_lastMcpError = static_cast<uint16_t>(MCP2515Error::MAIN_VALUE_OUTA_RANGE);
+      return false;
+    }
     for (size_t m = 0; m < DLC; m++)
     {
       DataBuffer[m] = Data_Bytes[m];
